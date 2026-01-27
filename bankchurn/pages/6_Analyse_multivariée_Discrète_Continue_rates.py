@@ -64,12 +64,12 @@ def continuous_analysis(
 
     axis2.plot(X, Y, "--ro")
     axis2.set_ylim(0, 1)
-    axis2.set_ylabel(w["label"], color="red")
+    axis2.set_ylabel(w["label"], color="red", fontsize=18)  # legend axe y à droite
     axis2.tick_params(axis="y", labelcolor="red", color="red")
     axis2.yaxis.set_major_formatter("{x:.0%}")
     axis2.grid(visible=False)
     for x, y in zip(X, Y):
-        axis2.text(x + 0.05, y + 0.05, f"{y:.0%}", fontsize="x-small", c="red")
+        axis2.text(x + 0.05, y + 0.05, f"{y:.0%}", fontsize=10, c="red") # label point de la courbe
     if not rightaxis:
         axis2.set(ylabel=None, yticklabels=[])
     return axis1

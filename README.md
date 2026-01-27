@@ -16,7 +16,7 @@ poetry install
 ```
 Lancez le projet avec poetry :
 ```bash
-poetry run streamlit run app.py
+poetry run streamlit run bankchurn/home.py
 ```
 
 ## &#128203; Fonctionnalités
