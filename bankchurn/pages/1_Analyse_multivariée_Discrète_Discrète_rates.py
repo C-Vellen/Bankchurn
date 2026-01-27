@@ -5,7 +5,6 @@ import matplotlib.figure
 import streamlit as st
 from home import variables_list_initialization
 
-st.set_page_config(layout="wide")
 
 variables_list_initialization()
 df = st.session_state.session_df
@@ -75,12 +74,12 @@ def discret_analysis(
         label=w["label"],
     )
     axis2.set_ylim(0, 1)
-    axis2.set_ylabel(w["label"], color="red")
+    axis2.set_ylabel(w["label"], color="red", fontsize=18)
     axis2.tick_params(axis="y", labelcolor="red", color="red")
     axis2.yaxis.set_major_formatter("{x:.0%}")
 
     for x, y in enumerate(cstb[w["label"]]):
-        axis2.text(x + 0.10, y, f"{y:.0%}", c="red")
+        axis2.text(x + 0.10, y, f"{y:.0%}", fontsize=10, c="red")
     if not rightaxis:
         axis2.set(ylabel=None, yticklabels=[])
     return axis1

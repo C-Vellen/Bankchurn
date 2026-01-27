@@ -17,7 +17,7 @@ st.markdown("##### Comptage par catégorie : Analyse multivariée discrète / co
 def multi_disc_cont_count():
     sns.set(font_scale=0.6)
     fig, ax = plt.subplots(len(disc_list), len(cont_list), figsize=(15, 15))
-    fig.suptitle("ANALYSES MULTIVARIEE DISCRETE/CONTINUE 2 à 2\nComptage par catégorie")
+    fig.suptitle("ANALYSES MULTIVARIEE DISCRETE/CONTINUE 2 à 2\nDistribution et répartition en catégorie (comptage)")
     for i, v in enumerate(disc_list):
         for j, w in enumerate(cont_list):
             sns.histplot(

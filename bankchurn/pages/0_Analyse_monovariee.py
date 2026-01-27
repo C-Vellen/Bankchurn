@@ -3,7 +3,6 @@ import matplotlib.figure
 import streamlit as st
 from home import variables_list_initialization
 
-st.set_page_config(layout="wide")
 
 variables_list_initialization()
 df = st.session_state.session_df

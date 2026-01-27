@@ -9,8 +9,6 @@ from scipy.stats import ttest_ind, f_oneway, pearsonr
 
 from home import variables_list_initialization
 
-st.set_page_config(layout="wide")
-
 
 def format_df(df: pd.DataFrame, stat=False) -> pd.DataFrame:
     """Formatte les cellules du dataframe affichant des p-values et coefficients de corrélation
