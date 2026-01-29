@@ -26,7 +26,7 @@ def format_df(df: pd.DataFrame, stat=False) -> pd.DataFrame:
 
     """
     pvalue_threshold = 0.02
-    stat_threshold = 0.005
+    stat_threshold = 0.010
 
     match stat:
         case False:  # formattage p-value
@@ -49,7 +49,7 @@ df = st.session_state.session_df
 disc_list = st.session_state.session_disc_list
 cont_list = st.session_state.session_cont_list
 
-st.markdown("##### Tests d'indépendance des variables : ")
+st.markdown("##### Tests d'indépendance des variables : \n- pvalue < 2%: l'hypothèse que les variables sont indépendantes peut être rejetée [rouge~dépendant]. \n- pvalue > 2%: l'hypothèse que les variables sont indépendantes ne peut pas être rejetée. [vert~indépendant]")
 
 st.markdown(
     "##### > Probabilité d'indépendance de 2 variables discrètes entre elles (chi2_independancy): pvalue"
@@ -116,6 +116,8 @@ st.dataframe(format_df(pearson_pvalue_matrix))
 st.markdown(
     "##### > Corrélation (de -1.00 à 1.00) entre 2 variable continues (test de pearson): statistic"
 )
+st.markdown("- |correlation| < 1%: l'hypothèse que les variables sont indépendantes peut être rejetée [rouge~dépendant]. \n- |correlation| > 0,5%: l'hypothèse que les variables sont indépendantes ne peut pas être rejetée. [vert~indépendant]")
+
 pearson_stat_matrix = pd.DataFrame(
     [[pearsonr(df[x], df[y]).statistic for x in cont_list] for y in cont_list],
     index=cont_list,
